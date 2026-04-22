@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BRP Compass">
+<meta name="theme-color" content="#0a1628">
+<title>BNYS Disease Reversal · Daily Compass</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════
+   ROOT & RESET
+═══════════════════════════════════════ */
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#f2ede4;--surf:#ffffff;--txt:#1a1a1a;--mu:#6b7280;--bdr:#e2ddd4;
+  --teal:#0d6b63;--teal-d:#07342f;--teal-l:#d4f0ec;--teal-xl:#edfaf8;
+  --p1:#c97b2a;--p1-l:#fef3e2;--p1-b:#f5c87a;--p1-d:#7a4a0e;
+  --p2:#2454b8;--p2-l:#e8effc;--p2-b:#8fb3f5;--p2-d:#112961;
+  --p3:#1a7a3a;--p3-l:#e4f5ea;--p3-b:#7dd4a0;--p3-d:#0a3d1e;
+  --red:#c0392b;--red-l:#fdecea;--red-d:#7b1d16;
+  --hydro:#0891b2;--hydro-l:#e0f7fb;
+  --yoga:#6d28d9;--yoga-l:#ede9fe;
+  --diet:#b45309;--diet-l:#fef3c7;
+  --naturo:#0d6b63;--naturo-l:#d4f0ec;
+  --herbal:#166534;--herbal-l:#dcfce7;
+  --massage:#be185d;--massage-l:#fce7f3;
+  --move:#c2410c;--move-l:#ffedd5;
+  --sleep:#475569;--sleep-l:#f1f5f9;
+  --shadow:0 2px 16px rgba(0,0,0,.08);
+  --shadow-lg:0 8px 40px rgba(0,0,0,.12);
+  --radius:14px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden}
+
+/* ═══════════════════════════════════════
+   VIEWS
+═══════════════════════════════════════ */
+.view{display:none;min-height:100vh}
+.view.active{display:block}
+
+/* ═══════════════════════════════════════
+   HOME SCREEN
+═══════════════════════════════════════ */
+.home-header{
+  background:linear-gradient(145deg,#0a1628 0%,#0d2240 40%,#0a3020 100%);
+  padding:env(safe-area-inset-top) 0 0;
+  position:relative;overflow:hidden;
+}
+.home-header::before{
+  content:'';position:absolute;inset:0;z-index:0;
+  background:radial-gradient(ellipse 80% 60% at 70% 30%,rgba(13,107,99,.35) 0%,transparent 70%);
+  pointer-events:none;
+}
+.home-header-inner{padding:28px 20px 24px;position:relative;z-index:1}
+.home-eyebrow{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:rgba(255,255,255,.45);margin-bottom:6px}
+.home-title{font-family:'Playfair Display',serif;font-size:28px;color:#fff;line-height:1.2;margin-bottom:4px}
+.home-title span{color:#7dd4a0}
+.home-sub{font-size:12px;color:rgba(255,255,255,.55);font-weight:400;line-height:1.5;max-width:320px}
+.home-stats{display:flex;gap:16px;margin-top:16px}
+.stat{text-align:center}
+.stat-n{font-family:'Playfair Display',serif;font-size:22px;color:#7dd4a0;font-weight:600;line-height:1}
+.stat-l{font-size:10px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+
+/* Search bar */
+.search-wrap{padding:0 16px 16px;position:relative;z-index:1}
+.search-bar{
+  background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.15);
+  border-radius:50px;padding:10px 16px 10px 40px;
+  font-family:'Outfit',sans-serif;font-size:13px;color:#fff;
+  width:100%;backdrop-filter:blur(10px);transition:all .2s;
+}
+.search-bar::placeholder{color:rgba(255,255,255,.35)}
+.search-bar:focus{outline:none;border-color:rgba(125,212,160,.5);background:rgba(255,255,255,.15)}
+.search-icon{position:absolute;left:28px;top:50%;transform:translateY(-50%);color:rgba(255,255,255,.4);font-size:14px;pointer-events:none}
+
+/* Category filter */
+.cat-bar{display:flex;gap:8px;overflow-x:auto;padding:0 16px 16px;-webkit-overflow-scrolling:touch;position:relative;z-index:1}
+.cat-bar::-webkit-scrollbar{display:none}
+.cat-btn{
+  flex-shrink:0;padding:6px 14px;border-radius:20px;border:1.5px solid rgba(255,255,255,.15);
+  background:transparent;color:rgba(255,255,255,.6);font-family:'Outfit',sans-serif;
+  font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap;transition:all .15s;
+}
+.cat-btn.act{background:rgba(125,212,160,.2);border-color:rgba(125,212,160,.4);color:#7dd4a0}
+
+/* Protocol grid */
+.grid-section{padding:16px 16px 100px}
+.grid-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--mu);margin-bottom:10px}
+.proto-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px}
+.proto-card{
+  background:var(--surf);border-radius:var(--radius);padding:14px 13px;
+  cursor:pointer;border:1.5px solid var(--bdr);transition:all .18s;
+  position:relative;overflow:hidden;
+}
+.proto-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:var(--radius) var(--radius) 0 0}
+.proto-card:hover{border-color:var(--teal);box-shadow:0 4px 20px rgba(13,107,99,.12);transform:translateY(-1px)}
+.proto-card:active{transform:scale(.98)}
+.pc-icon{font-size:22px;margin-bottom:8px}
+.pc-num{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--mu);margin-bottom:3px}
+.pc-title{font-family:'Playfair Display',serif;font-size:13px;font-weight:600;color:var(--txt);line-height:1.3;margin-bottom:5px}
+.pc-cat{font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;padding:2px 6px;border-radius:6px;display:inline-block}
+.pc-goals{font-size:10px;color:var(--mu);margin-top:5px;line-height:1.4}
+
+/* Loading state */
+.loading-card{
+  background:var(--surf);border-radius:var(--radius);padding:40px 20px;
+  text-align:center;grid-column:1/-1;border:1.5px solid var(--bdr);
+}
+.spinner{width:28px;height:28px;border:3px solid var(--bdr);border-top-color:var(--teal);
+  border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 10px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ═══════════════════════════════════════
+   DETAIL SCREEN
+═══════════════════════════════════════ */
+.detail-header{
+  background:var(--teal-d);padding:env(safe-area-inset-top) 0 0;
+  position:sticky;top:0;z-index:100;
+}
+.detail-nav{
+  display:flex;align-items:center;gap:12px;padding:12px 16px;
+}
+.back-btn{
+  background:rgba(255,255,255,.12);border:none;border-radius:50%;
+  width:34px;height:34px;display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:16px;cursor:pointer;flex-shrink:0;transition:background .15s;
+}
+.back-btn:hover{background:rgba(255,255,255,.2)}
+.detail-nav-title{font-family:'Playfair Display',serif;font-size:15px;color:#fff;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.detail-nav-badge{font-size:10px;font-weight:700;color:rgba(255,255,255,.5);white-space:nowrap}
+
+/* Section nav pills */
+.section-nav{
+  display:flex;gap:0;overflow-x:auto;background:rgba(0,0,0,.2);
+  padding:8px 16px;gap:6px;
+}
+.section-nav::-webkit-scrollbar{display:none}
+.snav-btn{
+  flex-shrink:0;padding:5px 11px;border-radius:16px;border:none;
+  background:transparent;color:rgba(255,255,255,.45);font-family:'Outfit',sans-serif;
+  font-size:10px;font-weight:600;cursor:pointer;white-space:nowrap;transition:all .15s;
+}
+.snav-btn.act{background:rgba(255,255,255,.18);color:#fff}
+
+/* Detail content */
+.detail-content{padding:14px 14px 100px;max-width:900px;margin:0 auto}
+
+/* ═══════════════════════════════════════
+   SHARED SECTION STYLES
+═══════════════════════════════════════ */
+.sec{background:var(--surf);border-radius:var(--radius);padding:15px 15px;margin-bottom:10px;box-shadow:var(--shadow)}
+.sec-hdr{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.sec-bar{width:3px;min-height:18px;border-radius:2px;flex-shrink:0}
+.sec-title{font-family:'Playfair Display',serif;font-size:15px;color:var(--teal-d);flex:1}
+.sec-meta{font-size:10px;font-weight:600;color:var(--mu);text-align:right}
+.sub-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--mu);margin:12px 0 7px;display:flex;align-items:center;gap:6px}
+.sub-label::after{content:'';flex:1;height:1px;background:var(--bdr)}
+
+/* Root mechanism */
+.root-box{background:linear-gradient(135deg,#fef9f0,#fff7ed);border:1.5px solid #fed7aa;border-radius:10px;padding:12px 13px;display:flex;gap:10px}
+.root-text{font-size:12px;color:#431407;line-height:1.75;font-weight:500}
+strong.highlight{color:var(--teal-d)}
+
+/* Goals */
+.goals-row{display:flex;gap:7px;flex-wrap:wrap}
+.goal-chip{background:var(--teal-xl);border:1.5px solid var(--teal-l);border-radius:10px;padding:8px 12px;flex:1;min-width:100px}
+.gp{font-size:9px;color:var(--mu);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+.gt{font-size:13px;font-weight:800;color:var(--teal-d);line-height:1.2}
+
+/* Phase tabs */
+.phase-tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.ptab{
+  padding:8px 14px;border-radius:20px;border:1.5px solid var(--bdr);
+  font-size:11px;font-weight:700;cursor:pointer;font-family:'Outfit',sans-serif;
+  background:var(--surf);color:var(--mu);transition:all .15s;
+}
+.ptab.act-p1{background:var(--p1);border-color:var(--p1);color:#fff}
+.ptab.act-p2{background:var(--p2);border-color:var(--p2);color:#fff}
+.ptab.act-p3{background:var(--p3);border-color:var(--p3);color:#fff}
+.phase-panel{display:none}
+.phase-panel.act{display:block}
+
+/* Phase banners */
+.phase-banner{border-radius:11px;padding:11px 14px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:7px}
+.phase-banner.p1{background:var(--p1-l);border:1.5px solid var(--p1-b)}
+.phase-banner.p2{background:var(--p2-l);border:1.5px solid var(--p2-b)}
+.phase-banner.p3{background:var(--p3-l);border:1.5px solid var(--p3-b)}
+.pb-name{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.pb-name.p1{color:var(--p1-d)} .pb-name.p2{color:var(--p2-d)} .pb-name.p3{color:var(--p3-d)}
+.pb-badges{display:flex;gap:5px;flex-wrap:wrap}
+.pb-badge{font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;color:#fff}
+.pb-badge.p1{background:var(--p1)} .pb-badge.p2{background:var(--p2)} .pb-badge.p3{background:var(--p3)}
+.pb-badge.outline{color:var(--p1-d);background:#fff;border:1px solid var(--p1-b)}
+.pb-badge.outline.p2{color:var(--p2-d);border-color:var(--p2-b)}
+
+/* Daily timeline */
+.timeline{padding-left:54px;position:relative}
+.tl-line{position:absolute;left:22px;top:8px;bottom:8px;width:2px;background:var(--bdr);border-radius:2px}
+.tl-item{position:relative;margin-bottom:7px;display:flex}
+.tl-time{position:absolute;left:-54px;width:48px;text-align:right;font-size:9.5px;font-weight:700;color:var(--mu);padding-top:10px;line-height:1.3;white-space:nowrap}
+.tl-dot{position:absolute;left:-13px;top:9px;width:13px;height:13px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 0 0 1.5px var(--bdr);z-index:1}
+.tl-card{background:var(--bg);border:1.5px solid var(--bdr);border-radius:10px;padding:9px 11px;flex:1;transition:border-color .15s}
+.tl-card:hover{border-color:var(--teal)}
+.tl-top{display:flex;align-items:flex-start;gap:7px;margin-bottom:4px}
+.tl-ico{font-size:15px;flex-shrink:0;line-height:1.1}
+.tl-name{font-size:11.5px;font-weight:700;color:var(--txt);line-height:1.4;flex:1}
+.tl-badge{font-size:9px;font-weight:700;padding:2px 7px;border-radius:7px;display:inline-block;margin-bottom:3px}
+.tl-eff{font-size:10px;color:var(--mu);line-height:1.6;border-top:1px solid var(--bdr);padding-top:4px;margin-top:3px}
+.eff-lbl{font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--teal);margin-right:3px}
+
+/* Frequency grid (Phase 2) */
+.freq-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:7px}
+.freq-card{background:var(--bg);border:1.5px solid var(--bdr);border-radius:10px;padding:9px 11px}
+.fc-name{font-size:11px;font-weight:700;color:var(--txt);margin-bottom:3px}
+.fc-freq{font-size:11px;font-weight:800;color:var(--p2);margin-bottom:2px}
+
+/* Maintenance (Phase 3) */
+.maint-list{display:flex;flex-direction:column;gap:6px}
+.maint-row{background:var(--bg);border:1.5px solid var(--p3-b);border-radius:10px;padding:9px 12px;display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.mr-practice{font-size:11.5px;font-weight:700;color:var(--txt);flex:1;min-width:120px}
+.mr-dose{font-size:10px;font-weight:700;color:var(--p3-d);background:var(--p3-l);padding:2px 8px;border-radius:8px}
+
+/* Relapse rules */
+.relapse-list{display:flex;flex-direction:column;gap:5px}
+.rl-row{background:#fff5f5;border-left:3px solid var(--red);border-radius:0 9px 9px 0;padding:8px 11px;display:flex;gap:8px;flex-wrap:wrap}
+.rl-trigger{font-size:11px;font-weight:700;color:var(--red);flex:0 0 auto;min-width:150px}
+.rl-action{font-size:11px;color:var(--txt);line-height:1.5}
+
+/* Exit criteria */
+.exit-hdr{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin-bottom:7px;display:flex;align-items:center;gap:8px}
+.exit-hdr.p1{color:var(--p1-d)} .exit-hdr.p2{color:var(--p2-d)}
+.exit-score{font-size:11px;font-weight:700;padding:2px 8px;border-radius:8px}
+.exit-score.p1{background:var(--p1-l);color:var(--p1-d)} .exit-score.p2{background:var(--p2-l);color:var(--p2-d)}
+.exit-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:5px}
+.exit-card{border-radius:8px;padding:8px 10px}
+.exit-card.p1{background:#fef9c3;border:1px solid #fde68a}
+.exit-card.p2{background:#eff6ff;border:1px solid #bfdbfe}
+.ec-param{font-size:9.5px;font-weight:700;color:var(--mu);margin-bottom:2px}
+.ec-target{font-size:11px;font-weight:800;line-height:1.3}
+.ec-target.p1{color:var(--p1-d)} .ec-target.p2{color:var(--p2-d)}
+.ec-pts{font-size:9px;margin-top:2px;font-weight:600}
+.ec-pts.p1{color:var(--p1)} .ec-pts.p2{color:var(--p2)}
+
+/* Diet fasting rules table */
+.tbl-wrap{overflow-x:auto;border-radius:10px;border:1px solid var(--bdr)}
+table{width:100%;border-collapse:collapse;font-size:11px}
+thead th{padding:8px 10px;text-align:left;font-weight:700;background:var(--teal-xl);border-bottom:2px solid var(--teal-l);font-size:9.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--teal-d);white-space:nowrap}
+tbody td{padding:8px 10px;border-bottom:1px solid var(--bdr);vertical-align:top;line-height:1.5}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:var(--bg)}
+.td-rule{font-weight:700;color:var(--txt)} .td-spec{color:var(--teal-d);font-weight:600}
+.td-freq{font-size:9px;font-weight:700;padding:2px 6px;border-radius:5px;background:var(--teal-l);color:var(--teal-d);white-space:nowrap;display:inline-block}
+.td-eff{color:var(--mu)}
+
+/* Macro table */
+.macro-tbl thead th{background:var(--bg);border-bottom:2px solid var(--bdr);color:var(--txt)}
+.macro-phase{font-size:10px;font-weight:800;padding:2px 8px;border-radius:20px;display:inline-block;white-space:nowrap}
+.macro-phase.p1{background:var(--p1-l);color:var(--p1-d)}
+.macro-phase.p2{background:var(--p2-l);color:var(--p2-d)}
+.macro-phase.p3{background:var(--p3-l);color:var(--p3-d)}
+.macro-val{font-weight:700;color:var(--teal-d)}
+.macro-note{font-size:9px;color:var(--mu);font-style:italic;margin-top:1px}
+
+/* Diet columns */
+.diet-split{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.dc{border-radius:11px;padding:12px}
+.dc-eat{background:#f0fdf4;border:1.5px solid #86efac}
+.dc-avoid{background:var(--red-l);border:1.5px solid #fca5a5}
+.dc-hdr{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;margin-bottom:9px;padding-bottom:6px;border-bottom:1.5px solid rgba(0,0,0,.06)}
+.dc-eat .dc-hdr{color:var(--p3-d)} .dc-avoid .dc-hdr{color:var(--red-d)}
+.dc-cat{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin:7px 0 3px;opacity:.55}
+.dc-eat .dc-cat{color:var(--p3-d)} .dc-avoid .dc-cat{color:var(--red-d)}
+.dc-item{font-size:11px;display:flex;align-items:flex-start;gap:5px;margin-bottom:3px;line-height:1.4}
+.dc-eat .dc-item{color:#166534} .dc-avoid .dc-item{color:#991b1b}
+
+/* Meal plan table */
+.meal-tbl thead th{background:var(--p1-l);border-bottom:2px solid var(--p1-b);color:var(--p1-d)}
+.mt-time{font-weight:700;color:var(--p1);white-space:nowrap;font-size:10px}
+.mt-meal{color:var(--txt);font-weight:600}
+.mt-why{color:var(--mu);font-size:10px;line-height:1.5}
+tbody tr:nth-child(even) td.p1bg{background:#fefce8}
+
+/* Functional foods */
+.ff-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:7px}
+.ff-card{background:var(--bg);border:1.5px solid var(--herbal-l);border-radius:11px;padding:11px 12px}
+.ff-top{display:flex;align-items:flex-start;gap:9px;margin-bottom:6px}
+.ff-icon{font-size:19px;flex-shrink:0}
+.ff-name{font-size:11.5px;font-weight:700;color:var(--txt);line-height:1.3}
+.ff-dose{font-size:9.5px;font-weight:700;color:var(--herbal);background:var(--herbal-l);display:inline-block;padding:2px 7px;border-radius:7px;margin-bottom:4px}
+.ff-moa{font-size:10px;color:var(--mu);line-height:1.6}
+.ff-lbl{font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--teal);margin-right:3px}
+
+/* Yoga */
+.yoga-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:7px}
+.yoga-card{background:var(--bg);border:1.5px solid #ddd6fe;border-radius:11px;padding:10px 12px;display:flex;gap:9px}
+.yoga-dur{width:34px;height:34px;background:var(--yoga-l);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:var(--yoga);flex-shrink:0;line-height:1}
+.yoga-dur span{font-size:7px;font-weight:600;opacity:.7}
+.yoga-name{font-size:11px;font-weight:700;color:var(--txt);margin-bottom:3px;line-height:1.3}
+.yoga-eff{font-size:10px;color:var(--mu);line-height:1.5}
+
+/* Red flags */
+.rf-list{display:flex;flex-direction:column;gap:6px}
+.rf-item{background:#fff5f5;border-left:3px solid var(--red);border-radius:0 9px 9px 0;padding:9px 12px}
+.rf-sign{font-size:11px;font-weight:700;color:var(--red);margin-bottom:2px}
+.rf-action{font-size:11px;color:var(--txt);line-height:1.5}
+
+/* Monitoring */
+.mon-list{display:flex;flex-direction:column;gap:5px}
+.mon-row{background:var(--bg);border:1.5px solid var(--bdr);border-radius:9px;padding:8px 11px;display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.mon-freq{font-size:9.5px;font-weight:800;color:#fff;background:var(--teal);padding:3px 9px;border-radius:20px;white-space:nowrap;flex-shrink:0}
+.mon-params{font-size:11px;color:var(--txt);line-height:1.6}
+
+/* Disclaimer */
+.disclaimer{background:var(--p1-l);border:1px solid var(--p1-b);border-radius:10px;padding:10px 13px;font-size:10px;color:var(--p1-d);line-height:1.7;margin-top:10px}
+
+/* Diet header info */
+.diet-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.diet-meta-chip{background:var(--teal-xl);border:1px solid var(--teal-l);border-radius:8px;padding:5px 10px;font-size:10px;font-weight:600;color:var(--teal-d)}
+.diet-meta-chip span{font-weight:400;opacity:.7}
+
+/* ═══════════════════════════════════════
+   BOTTOM NAVIGATION
+═══════════════════════════════════════ */
+.bottom-nav{
+  position:fixed;bottom:0;left:0;right:0;
+  background:var(--surf);border-top:1px solid var(--bdr);
+  padding:8px 0 calc(env(safe-area-inset-bottom) + 4px);
+  display:flex;justify-content:space-around;z-index:200;
+  backdrop-filter:blur(20px);background:rgba(255,255,255,.9);
+}
+.bn-item{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:4px 16px;border-radius:10px;transition:all .15s}
+.bn-icon{font-size:18px;color:var(--mu)}
+.bn-label{font-size:9px;font-weight:600;color:var(--mu);text-transform:uppercase;letter-spacing:.06em}
+.bn-item.act .bn-icon,.bn-item.act .bn-label{color:var(--teal)}
+
+/* ═══════════════════════════════════════
+   SEARCH VIEW
+═══════════════════════════════════════ */
+.search-view-bar{
+  position:sticky;top:0;background:var(--surf);padding:12px 14px;
+  border-bottom:1px solid var(--bdr);z-index:50;
+  display:flex;align-items:center;gap:10px;
+}
+.sv-input{
+  flex:1;border:1.5px solid var(--bdr);border-radius:50px;
+  padding:9px 16px;font-family:'Outfit',sans-serif;font-size:13px;
+  background:var(--bg);transition:all .2s;
+}
+.sv-input:focus{outline:none;border-color:var(--teal);background:#fff}
+.sv-close{background:var(--bg);border:1.5px solid var(--bdr);border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;color:var(--mu);flex-shrink:0}
+
+/* Toast */
+.toast{
+  position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:#1a1a1a;color:#fff;padding:9px 18px;border-radius:50px;
+  font-size:12px;font-weight:600;opacity:0;transition:all .3s;z-index:500;pointer-events:none;white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* Offline badge */
+.offline-badge{
+  background:#c0392b;color:#fff;font-size:10px;font-weight:700;
+  padding:2px 8px;border-radius:10px;display:none;
+}
+
+/* ═══════════════════════════════════════
+   ANIMATIONS
+═══════════════════════════════════════ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.proto-card{animation:fadeUp .3s ease both}
+.detail-content .sec{animation:fadeUp .25s ease both}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════ */
+@media(max-width:480px){
+  .diet-split{grid-template-columns:1fr}
+  .goals-row .goal-chip{min-width:calc(50% - 4px)}
+  .ff-grid{grid-template-columns:1fr 1fr}
+  .yoga-grid{grid-template-columns:1fr}
+  table{font-size:10px}
+  thead th{font-size:9px;padding:6px 8px}
+  tbody td{padding:6px 8px}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════ HOME VIEW ══════════════ -->
+<div id="view-home" class="view active">
+  <div class="home-header">
+    <div class="home-header-inner">
+      <div class="home-eyebrow">BNYS Clinical Reference · v2.0</div>
+      <div class="home-title">Disease<br><span>Reversal</span> Protocols</div>
+      <div class="home-sub">3-Phase Daily Compass · Naturopathy + Yoga + Diet</div>
+      <div class="home-stats">
+        <div class="stat"><div class="stat-n">11</div><div class="stat-l">Protocols</div></div>
+        <div class="stat"><div class="stat-n">3</div><div class="stat-l">Phases</div></div>
+        <div class="stat"><div class="stat-n">13</div><div class="stat-l">Sections</div></div>
+        <div class="stat"><div class="stat-n">∞</div><div class="stat-l">Offline</div></div>
+      </div>
+    </div>
+    <div class="search-wrap" style="position:relative">
+      <span class="search-icon">🔍</span>
+      <input class="search-bar" type="text" id="homeSearch" placeholder="Search protocols, conditions..." oninput="filterProtos(this.value)">
+    </div>
+    <div class="cat-bar" id="catBar"></div>
+  </div>
+  <div class="grid-section">
+    <div class="grid-label">All Protocols</div>
+    <div class="proto-grid" id="protoGrid">
+      <div class="loading-card"><div class="spinner"></div><div style="font-size:12px;color:var(--mu)">Loading protocols…</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ DETAIL VIEW ══════════════ -->
+<div id="view-detail" class="view">
+  <div class="detail-header">
+    <div class="detail-nav">
+      <button class="back-btn" onclick="showHome()">←</button>
+      <div class="detail-nav-title" id="detailNavTitle">Protocol</div>
+      <div class="detail-nav-badge" id="detailNavBadge"></div>
+    </div>
+    <div class="section-nav" id="sectionNav"></div>
+  </div>
+  <div class="detail-content" id="detailContent">
+    <div class="loading-card"><div class="spinner"></div><div style="font-size:12px;color:var(--mu)">Loading protocol…</div></div>
+  </div>
+</div>
+
+<!-- ══════════════ BOTTOM NAV ══════════════ -->
+<div class="bottom-nav">
+  <div class="bn-item act" onclick="showHome()">
+    <div class="bn-icon">🏠</div>
+    <div class="bn-label">Home</div>
+  </div>
+  <div class="bn-item" onclick="showSearch()">
+    <div class="bn-icon">🔍</div>
+    <div class="bn-label">Search</div>
+  </div>
+  <div class="bn-item" onclick="showSaved()">
+    <div class="bn-icon">🔖</div>
+    <div class="bn-label">Saved</div>
+  </div>
+  <div class="bn-item" onclick="showInfo()">
+    <div class="bn-icon">ℹ️</div>
+    <div class="bn-label">About</div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ═══════════════════════════════
+   CONFIG
+═══════════════════════════════ */
+const CDN_BASE = 'https://raw.githubusercontent.com/vikyaitool-droid/ccr-data/main/data/v1/';
+
+const PROTO_INDEX = [
+  {id:'t2dm',          num:'00', title:'Type 2 Diabetes Mellitus', short:'T2DM',          cat:'Metabolic',                    icon:'🩸', color:'#0f766e'},
+  {id:'hypertension',  num:'01', title:'Hypertension',             short:'Hypertension',   cat:'Metabolic / Cardiovascular',   icon:'❤️', color:'#dc2626'},
+  {id:'obesity',       num:'02', title:'Obesity & Metabolic Syndrome', short:'Obesity',    cat:'Metabolic',                    icon:'⚖️', color:'#d97706'},
+  {id:'hypothyroidism',num:'03', title:'Hypothyroidism',           short:'Hypothyroidism', cat:'Metabolic / Endocrine',        icon:'🦋', color:'#7c3aed'},
+  {id:'pcos',          num:'04', title:'PCOS',                     short:'PCOS',           cat:'Metabolic / Hormonal',         icon:'🌸', color:'#db2777'},
+  {id:'rheumatoid_arthritis',num:'05',title:'Rheumatoid Arthritis',short:'RA',             cat:'Inflammation',                 icon:'🦴', color:'#c0392b'},
+  {id:'osteoarthritis',num:'06', title:'Osteoarthritis — Knee & Hip',short:'OA',           cat:'Inflammation / Degenerative',  icon:'🦵', color:'#b45309'},
+  {id:'bronchial_asthma',num:'07',title:'Bronchial Asthma',        short:'Asthma',         cat:'Inflammation / Respiratory',   icon:'🌬️', color:'#0369a1'},
+  {id:'nafld',         num:'08', title:'NAFLD',                    short:'NAFLD',          cat:'Detox / Metabolic',            icon:'🫀', color:'#065f46'},
+  {id:'ibs',           num:'09', title:'IBS & Chronic Constipation',short:'IBS',           cat:'Gut Repair',                   icon:'🫃', color:'#166534'},
+  {id:'anxiety_depression',num:'10',title:'Anxiety & Depression',  short:'Anxiety/Dep',    cat:'Mitochondrial / Neurological', icon:'🧠', color:'#4f46e5'},
+  {id:'ulcerative_colitis', num:'11',title:'Ulcerative Colitis',   short:'UC',             cat:'Gut Repair',                   icon:'🧫', color:'#7c2d12'},
+];
+
+const CATS = ['All',...[...new Set(PROTO_INDEX.map(p=>p.cat))]];
+let _activeCat = 'All';
+let _cache = {};
+let _savedIds = JSON.parse(localStorage.getItem('brp_saved')||'[]');
+
+/* ═══════════════════════════════
+   INIT
+═══════════════════════════════ */
+window.addEventListener('DOMContentLoaded',()=>{
+  buildCatBar();
+  renderGrid(PROTO_INDEX);
+  setupOffline();
+});
+
+function buildCatBar(){
+  const bar = document.getElementById('catBar');
+  bar.innerHTML = CATS.map(c=>`<button class="cat-btn${c==='All'?' act':''}" onclick="selectCat('${c}',this)">${c}</button>`).join('');
+}
+
+function selectCat(cat, btn){
+  _activeCat = cat;
+  document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('act'));
+  btn.classList.add('act');
+  const q = document.getElementById('homeSearch').value;
+  filterProtos(q);
+}
+
+function filterProtos(q=''){
+  let list = PROTO_INDEX;
+  if(_activeCat!=='All') list = list.filter(p=>p.cat===_activeCat);
+  if(q.trim()) list = list.filter(p=>
+    p.title.toLowerCase().includes(q.toLowerCase())||
+    p.cat.toLowerCase().includes(q.toLowerCase())||
+    p.short.toLowerCase().includes(q.toLowerCase())
+  );
+  renderGrid(list);
+}
+
+function renderGrid(list){
+  const grid = document.getElementById('protoGrid');
+  if(!list.length){grid.innerHTML='<div class="loading-card"><div style="font-size:28px;margin-bottom:8px">🔍</div><div style="font-size:12px;color:var(--mu)">No protocols found</div></div>';return}
+  grid.innerHTML = list.map((p,i)=>`
+    <div class="proto-card" onclick="openProtocol('${p.id}')" style="animation-delay:${i*0.04}s">
+      <div style="height:3px;background:${p.color};border-radius:var(--radius) var(--radius) 0 0;margin:-14px -13px 10px;"></div>
+      <div class="pc-icon">${p.icon}</div>
+      <div class="pc-num">Protocol ${p.num}</div>
+      <div class="pc-title">${p.title}</div>
+      <div class="pc-cat" style="background:${p.color}18;color:${p.color}">${p.cat}</div>
+      <div class="pc-goals">3-Phase · Daily Compass</div>
+    </div>`).join('');
+}
+
+/* ═══════════════════════════════
+   PROTOCOL OPEN / FETCH
+═══════════════════════════════ */
+async function openProtocol(id){
+  showDetail();
+  document.getElementById('detailContent').innerHTML = '<div class="loading-card" style="min-height:60vh;display:flex;flex-direction:column;align-items:center;justify-content:center"><div class="spinner"></div><div style="font-size:12px;color:var(--mu);margin-top:8px">Loading protocol…</div></div>';
+  document.getElementById('sectionNav').innerHTML = '';
+
+  try{
+    let d = _cache[id];
+    if(!d){
+      const r = await fetch(CDN_BASE + id + '.json');
+      if(!r.ok) throw new Error('HTTP '+r.status);
+      d = await r.json();
+      _cache[id] = d;
+    }
+    renderProtocol(d);
+  }catch(e){
+    document.getElementById('detailContent').innerHTML = `
+      <div class="loading-card" style="min-height:40vh;display:flex;flex-direction:column;align-items:center;justify-content:center">
+        <div style="font-size:32px;margin-bottom:10px">⚠️</div>
+        <div style="font-size:13px;font-weight:700;margin-bottom:5px">Could not load protocol</div>
+        <div style="font-size:11px;color:var(--mu);margin-bottom:16px">${e.message}</div>
+        <button onclick="openProtocol('${id}')" style="background:var(--teal);color:#fff;border:none;border-radius:20px;padding:8px 20px;font-family:Outfit,sans-serif;font-size:12px;font-weight:700;cursor:pointer">Retry</button>
+      </div>`;
+  }
+}
+
+/* ═══════════════════════════════
+   RENDER PROTOCOL — ALL 13 SECTIONS
+═══════════════════════════════ */
+function renderProtocol(d){
+  const meta = PROTO_INDEX.find(p=>p.id===d.protocol_id)||{color:d.color||'#0f766e',icon:'🏥'};
+  document.getElementById('detailNavTitle').textContent = d.short_title||d.title;
+  document.getElementById('detailNavBadge').textContent = 'Protocol '+d.protocol_number;
+
+  // Section nav
+  const navItems = [
+    {id:'s-root',label:'Root'},
+    {id:'s-goals',label:'Goals'},
+    {id:'s-phase',label:'Phases'},
+    {id:'s-diet',label:'Diet'},
+    {id:'s-ff',label:'Herbs'},
+    {id:'s-yoga',label:'Yoga'},
+    {id:'s-rf',label:'Red Flags'},
+    {id:'s-mon',label:'Monitor'},
+  ];
+  document.getElementById('sectionNav').innerHTML = navItems.map((n,i)=>
+    `<button class="snav-btn${i===0?' act':''}" onclick="scrollToSection('${n.id}',this)">${n.label}</button>`
+  ).join('');
+
+  // Build HTML
+  let html = '';
+
+  // ① DISEASE HEADER
+  html += `
+  <div style="background:linear-gradient(135deg,${meta.color}dd,${meta.color}88);border-radius:var(--radius);padding:16px 16px;margin-bottom:10px;color:#fff;position:relative;overflow:hidden">
+    <div style="position:absolute;top:-20px;right:-20px;font-size:80px;opacity:.15">${meta.icon}</div>
+    <div style="font-size:10px;text-transform:uppercase;letter-spacing:.1em;opacity:.65;margin-bottom:4px;font-weight:600">${d.category} · Version ${d.version}</div>
+    <div style="font-family:'Playfair Display',serif;font-size:22px;line-height:1.2;margin-bottom:6px">${d.title}</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <span style="background:rgba(255,255,255,.2);font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px">3-Phase Protocol</span>
+      <span style="background:rgba(255,255,255,.2);font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px">Daily Compass</span>
+    </div>
+  </div>`;
+
+  // ① ROOT MECHANISM
+  html += `<div class="sec" id="s-root"><div class="sec-hdr"><div class="sec-bar" style="background:#ea580c"></div><div class="sec-title">Root Mechanism</div></div>
+  <div class="root-box"><div style="font-size:20px;flex-shrink:0">🔬</div><div class="root-text">${d.root_mechanism}</div></div>
+  </div>`;
+
+  // ② GOALS
+  html += `<div class="sec" id="s-goals"><div class="sec-hdr"><div class="sec-bar" style="background:var(--teal)"></div><div class="sec-title">Primary Goals & Measurable Targets</div></div>
+  <div class="goals-row">${(d.goals||[]).map(g=>`<div class="goal-chip"><div class="gp">${g.parameter}</div><div class="gt">${g.target}</div></div>`).join('')}</div>
+  </div>`;
+
+  // ③ PHASE NAVIGATOR
+  html += `<div class="sec" id="s-phase">
+  <div class="sec-hdr"><div class="sec-bar" style="background:var(--p1)"></div><div class="sec-title">Phase-wise Protocol</div></div>
+  <div class="phase-tabs">
+    <button class="ptab act-p1" onclick="switchPhase('p1',this,'${d.protocol_id}')">🟡 Phase 1 · ${d.phases.phase1.duration}</button>
+    <button class="ptab" onclick="switchPhase('p2',this,'${d.protocol_id}')">🔵 Phase 2 · ${d.phases.phase2.duration}</button>
+    <button class="ptab" onclick="switchPhase('p3',this,'${d.protocol_id}')">🟢 Phase 3 · ${d.phases.phase3.duration}</button>
+  </div>`;
+
+  // Phase 1
+  const ph1 = d.phases.phase1;
+  html += `<div id="ph-p1-${d.protocol_id}" class="phase-panel act">
+  <div class="phase-banner p1">
+    <div class="pb-name p1">⚡ Phase 1 — ${ph1.label}</div>
+    <div class="pb-badges">
+      <span class="pb-badge p1">⏱ ${ph1.duration}</span>
+      <span class="pb-badge outline">Exit: ${ph1.exit_threshold}</span>
+    </div>
+  </div>
+  <div class="sub-label">📅 Daily Schedule</div>
+  <div class="timeline"><div class="tl-line"></div>
+  ${(ph1.interventions||[]).map(iv=>renderTlItem(iv)).join('')}
+  </div>
+  <div style="margin-top:14px"><div class="exit-hdr p1">✅ Exit Criteria <span class="exit-score p1">Pass: ${ph1.exit_threshold}</span></div>
+  <div class="exit-grid">${(ph1.exit_criteria||[]).map(ec=>`
+    <div class="exit-card p1"><div class="ec-param">${ec.parameter}</div><div class="ec-target p1">${ec.target}</div><div class="ec-pts p1">${ec.max_points} pts</div></div>`).join('')}
+  </div></div></div>`;
+
+  // Phase 2
+  const ph2 = d.phases.phase2;
+  html += `<div id="ph-p2-${d.protocol_id}" class="phase-panel">
+  <div class="phase-banner p2">
+    <div class="pb-name p2">🔵 Phase 2 — ${ph2.label}</div>
+    <div class="pb-badges">
+      <span class="pb-badge p2">⏱ ${ph2.duration}</span>
+      <span class="pb-badge outline p2">Exit: ${ph2.exit_threshold}</span>
+    </div>
+  </div>
+  <div class="sub-label">📋 Reduced-Frequency Schedule</div>
+  <div class="freq-grid">${(ph2.interventions||[]).map(iv=>`
+    <div class="freq-card">
+      <div class="fc-name">${iv.intervention}</div>
+      <div class="fc-freq">${iv.frequency}</div>
+    </div>`).join('')}
+  </div>
+  <div style="margin-top:14px"><div class="exit-hdr p2">✅ Exit Criteria <span class="exit-score p2">Pass: ${ph2.exit_threshold}</span></div>
+  <div class="exit-grid">${(ph2.exit_criteria||[]).map(ec=>`
+    <div class="exit-card p2"><div class="ec-param">${ec.parameter}</div><div class="ec-target p2">${ec.target}</div><div class="ec-pts p2">${ec.max_points} pts</div></div>`).join('')}
+  </div></div></div>`;
+
+  // Phase 3
+  const ph3 = d.phases.phase3;
+  html += `<div id="ph-p3-${d.protocol_id}" class="phase-panel">
+  <div class="phase-banner p3">
+    <div class="pb-name p3">🟢 Phase 3 — ${ph3.label}</div>
+    <div class="pb-badges"><span class="pb-badge p3">∞ ${ph3.duration}</span></div>
+  </div>
+  <div class="sub-label">🛡️ Maintenance Dose</div>
+  <div class="maint-list">${(ph3.practices||[]).map(pr=>`
+    <div class="maint-row"><div class="mr-practice">${pr.practice}</div><div class="mr-dose">${pr.maintenance_dose}</div></div>`).join('')}
+  </div>
+  <div style="margin-top:14px"><div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--red-d);margin-bottom:7px">⚠️ Relapse Rules</div>
+  <div class="relapse-list">${(ph3.relapse_rules||[]).map(r=>`
+    <div class="rl-row"><div class="rl-trigger">🔴 ${r.trigger}</div><div class="rl-action">→ ${r.action}</div></div>`).join('')}
+  </div></div></div>`;
+
+  html += `</div>`; // close phase sec
+
+  // ④–⑨ DIETARY PROTOCOL
+  const dp = d.dietary_protocol||{};
+  html += `<div class="sec" id="s-diet">
+  <div class="sec-hdr"><div class="sec-bar" style="background:var(--diet)"></div><div class="sec-title">Dietary Protocol</div></div>
+  <div class="diet-meta">
+    ${dp.eat_window?`<div class="diet-meta-chip">🕐 <span>Window: </span>${dp.eat_window}</div>`:''}
+    ${dp.meal_order?`<div class="diet-meta-chip">📋 <span>Order: </span>${dp.meal_order}</div>`:''}
+  </div>`;
+
+  // Fasting rules
+  if(dp.fasting_rules&&dp.fasting_rules.length){
+    html += `<div class="sub-label">Meal Timing & Fasting Rules</div>
+    <div class="tbl-wrap"><table>
+    <thead><tr><th>Rule</th><th>Specification</th><th>Frequency</th><th>Physiological Effect</th></tr></thead>
+    <tbody>${dp.fasting_rules.map(r=>`
+      <tr><td class="td-rule">${r.rule}</td><td class="td-spec">${r.specification}</td>
+      <td><span class="td-freq">${r.frequency}</span></td>
+      <td class="td-eff">${r.physiological_effect}</td></tr>`).join('')}
+    </tbody></table></div>`;
+  }
+
+  // Phase macros
+  if(dp.phase_macros&&dp.phase_macros.length){
+    html += `<div class="sub-label" style="margin-top:16px">⑦ Phase-wise Macronutrient Targets</div>
+    <div class="tbl-wrap"><table class="macro-tbl">
+    <thead><tr><th>Phase</th><th>Carbohydrates</th><th>Protein</th><th>Fat</th><th>Rationale</th></tr></thead>
+    <tbody>${dp.phase_macros.map(m=>`
+      <tr>
+        <td><span class="macro-phase ${m.phase_key}">${m.phase}<br><span style="font-size:9px;opacity:.6">${m.duration}</span></span></td>
+        <td><div class="macro-val">${m.carbohydrates}</div></td>
+        <td><div class="macro-val">${m.protein}</div></td>
+        <td><div class="macro-val">${m.fat}</div></td>
+        <td class="td-eff">${m.rationale}</td>
+      </tr>`).join('')}
+    </tbody></table></div>`;
+  }
+
+  // Foods eat / avoid
+  if(dp.foods_to_eat&&dp.foods_to_avoid){
+    html += `<div class="sub-label" style="margin-top:16px">⑧ Foods to Eat vs. Avoid</div>
+    <div class="diet-split">
+      <div class="dc dc-eat"><div class="dc-hdr">✅ Foods to Eat</div>
+        ${(dp.foods_to_eat).map(cat=>`
+          <div class="dc-cat">${cat.category}</div>
+          ${(cat.items||[]).map(it=>`<div class="dc-item"><span>▸</span>${it}</div>`).join('')}`).join('')}
+      </div>
+      <div class="dc dc-avoid"><div class="dc-hdr">❌ Foods to Avoid</div>
+        ${(dp.foods_to_avoid).map(cat=>`
+          <div class="dc-cat">${cat.category}</div>
+          ${(cat.items||[]).map(it=>`<div class="dc-item"><span>✕</span>${it}</div>`).join('')}`).join('')}
+      </div>
+    </div>`;
+  }
+
+  // Sample meal plan
+  if(dp.sample_meal_plan&&dp.sample_meal_plan.meals){
+    const mp = dp.sample_meal_plan;
+    html += `<div class="sub-label" style="margin-top:16px">⑨ Sample Daily Meal Plan — ${mp.phase}</div>
+    <div class="tbl-wrap"><table class="meal-tbl">
+    <thead><tr><th>Time / Meal</th><th>What to Eat</th><th>Physiological Rationale</th></tr></thead>
+    <tbody>${mp.meals.map((m,i)=>`
+      <tr><td class="mt-time">${m.time}</td>
+      <td class="mt-meal">${m.what_to_eat}</td>
+      <td class="mt-why">${m.physiological_rationale}</td></tr>`).join('')}
+    </tbody></table></div>`;
+  }
+
+  html += `</div>`; // close diet sec
+
+  // ⑩ FUNCTIONAL FOODS
+  if(d.functional_foods&&d.functional_foods.length){
+    html += `<div class="sec" id="s-ff">
+    <div class="sec-hdr"><div class="sec-bar" style="background:var(--herbal)"></div><div class="sec-title">Therapeutic Functional Foods & Naturopathic Additions</div></div>
+    <div class="ff-grid">${d.functional_foods.map(f=>`
+      <div class="ff-card">
+        <div class="ff-top"><div class="ff-icon">${f.icon||'🌿'}</div><div class="ff-name">${f.name}</div></div>
+        <div class="ff-dose">${f.dose_timing}</div>
+        <div class="ff-moa"><span class="ff-lbl">MOA</span>${f.mechanism_of_action}</div>
+      </div>`).join('')}
+    </div></div>`;
+  }
+
+  // ⑪ YOGA SEQUENCE
+  if(d.yoga_sequence&&d.yoga_sequence.asanas){
+    const ys = d.yoga_sequence;
+    html += `<div class="sec" id="s-yoga">
+    <div class="sec-hdr"><div class="sec-bar" style="background:var(--yoga)"></div>
+      <div class="sec-title">Yoga Sequence</div>
+      <div class="sec-meta">${ys.total_duration_min} min · ${ys.best_time||'Daily'}</div>
+    </div>
+    <div class="yoga-grid">${(ys.asanas||[]).map(a=>`
+      <div class="yoga-card">
+        <div class="yoga-dur">${a.duration_min}<span>min</span></div>
+        <div><div class="yoga-name">${a.asana}</div><div class="yoga-eff">${a.physiological_effect}</div></div>
+      </div>`).join('')}
+    </div></div>`;
+  }
+
+  // ⑫ RED FLAGS
+  if(d.red_flags&&d.red_flags.length){
+    html += `<div class="sec" id="s-rf">
+    <div class="sec-hdr"><div class="sec-bar" style="background:var(--red)"></div><div class="sec-title">Red Flags — Escalate Immediately</div></div>
+    <div class="rf-list">${d.red_flags.map(rf=>`
+      <div class="rf-item">
+        <div class="rf-sign">■ ${rf.sign}</div>
+        <div class="rf-action">${rf.action}</div>
+      </div>`).join('')}
+    </div></div>`;
+  }
+
+  // ⑬ MONITORING
+  if(d.monitoring&&d.monitoring.length){
+    html += `<div class="sec" id="s-mon">
+    <div class="sec-hdr"><div class="sec-bar" style="background:var(--teal)"></div><div class="sec-title">Monitoring Parameters</div></div>
+    <div class="mon-list">${d.monitoring.map(m=>`
+      <div class="mon-row">
+        <div class="mon-freq">${m.frequency}</div>
+        <div class="mon-params">${(m.parameters||[]).join(' · ')}</div>
+      </div>`).join('')}
+    </div>
+    ${d.clinical_disclaimer?`<div class="disclaimer">⚕️ <strong>Clinical Disclaimer:</strong> ${d.clinical_disclaimer}</div>`:''}
+    </div>`;
+  }
+
+  document.getElementById('detailContent').innerHTML = html;
+}
+
+/* ═══════════════════════════════
+   TIMELINE ITEM RENDERER
+═══════════════════════════════ */
+const MOD_MAP = {
+  hydro:  {kw:['bath','soak','pack','spinal','foot bath','cold water','contrast','steam','epsom','paraffin','hot','cold pack','mustard oil foot','hip bath','chest pack','enema','nasal irrig','Jala Neti','colon hydro','spinal pack','neck bath','arm bath','castor oil liver','cold abdominal','cold shower','steam inhalat','Epsom'],color:'var(--hydro)',bg:'var(--hydro-l)',label:'Hydrotherapy'},
+  yoga:   {kw:['yoga','pranayama','nadi shodhana','bhramari','anulom','kapalabhati','savasana','meditation','buteyko','yoga nidra','4-7-8','ujjayi','breathing','nidi shodhana'],color:'var(--yoga)',bg:'var(--yoga-l)',label:'Yoga / Pranayama'},
+  naturo: {kw:['mud pack','castor oil','abhyanga','dry brushing','massage','sun','grounding','sunlight','shirodhara','udvartana','clay pack','oil massage'],color:'var(--naturo)',bg:'var(--naturo-l)',label:'Naturopathy'},
+  herbal: {kw:['decoction','juice','tea','vinegar','honey','water','methi','spearmint','ashwagandha','brahmi','triphala','psyllium','vasaka','licorice','boswellia','guggul','milk thistle','dandelion','ginger','beetroot','lemon water','turmeric milk','golden milk'],color:'var(--herbal)',bg:'var(--herbal-l)',label:'Herbal'},
+  diet:   {kw:['breakfast','lunch','dinner','meal','fast','eat','diet','eating window','snack','food','intermittent'],color:'var(--diet)',bg:'var(--diet-l)',label:'Diet'},
+  move:   {kw:['walk','exercise','jog','squats','resistance','calf raises','swim','pool'],color:'var(--move)',bg:'var(--move-l)',label:'Exercise'},
+  sleep:  {kw:['sleep','overnight','nightly','bedtime','no screen'],color:'var(--sleep)',bg:'var(--sleep-l)',label:'Sleep'},
+  massage:{kw:['abhyanga','massage','dhanwantharam','mahanarayan','oil massage'],color:'var(--massage)',bg:'var(--massage-l)',label:'Massage'},
+};
+
+function classifyIntervention(text){
+  const t = (text||'').toLowerCase();
+  for(const [key,mod] of Object.entries(MOD_MAP)){
+    if(mod.kw.some(k=>t.includes(k.toLowerCase()))) return mod;
+  }
+  return {color:'var(--teal)',bg:'var(--teal-l)',label:'Intervention'};
+}
+
+const TIME_ICONS = {
+  'wake':['🌅','var(--move)'],'6:30 am':['🌅','var(--move)'],'5:30 am':['🌅','var(--move)'],
+  'after shower':['💆','var(--massage)'],'after soak':['💆','var(--massage)'],'after warm':['💆','var(--naturo)'],
+  'before breakfast':['🧘','var(--yoga)'],'before lunch':['🌿','var(--herbal)'],'before dinner':['🌿','var(--herbal)'],
+  'breakfast':['🍽️','var(--diet)'],'lunch':['🍽️','var(--diet)'],'dinner':['🌙','var(--diet)'],
+  'overnight':['😴','var(--sleep)'],'bedtime':['🌙','var(--sleep)'],'9:00 pm':['🛁','var(--hydro)'],
+  'after lunch':['🚶','var(--move)'],'after toilet':['🪑','var(--naturo)'],
+  '10:00 am':['🟤','var(--naturo)'],'4:00 pm':['🧘','var(--yoga)'],'6:00 pm':['🦶','var(--hydro)'],
+  '3:00 pm':['🧊','var(--hydro)'],'2:00 pm':['🧊','var(--hydro)'],'9:30 am':['🌿','var(--herbal)'],
+  '9:30 pm':['😴','var(--sleep)'],'6:00 am':['🌅','var(--move)'],'6:15 am':['🌿','var(--herbal)'],
+  '6:30 am':['🌅','var(--naturo)'],'7:00 am':['🌿','var(--herbal)'],'7:00 pm':['🌙','var(--diet)'],
+  '8:00 am':['🍽️','var(--diet)'],'11:00 am':['🍽️','var(--diet)'],'1:00 pm':['🍽️','var(--diet)'],
+  '12:00 pm':['🍽️','var(--diet)'],'12:30 pm':['🍽️','var(--diet)'],
+};
+
+function getTimeIcon(time){
+  const t = (time||'').toLowerCase();
+  for(const [k,v] of Object.entries(TIME_ICONS)){
+    if(t.includes(k)) return v;
+  }
+  return ['⏰','var(--teal)'];
+}
+
+function renderTlItem(iv){
+  const mod = classifyIntervention(iv.intervention+(iv.physiological_effect||''));
+  const [ico, dotColor] = getTimeIcon(iv.time||'');
+  const dur = iv.duration && iv.duration!=='—' ? ` · ${iv.duration}` : '';
+  return `
+  <div class="tl-item">
+    <div class="tl-time">${iv.time||''}</div>
+    <div class="tl-dot" style="background:${dotColor};box-shadow:0 0 0 1.5px ${dotColor}40"></div>
+    <div class="tl-card">
+      <div class="tl-top">
+        <div class="tl-ico">${ico}</div>
+        <div class="tl-name">${iv.intervention}</div>
+      </div>
+      <span class="tl-badge" style="background:${mod.bg};color:${mod.color}">${mod.label}${dur}</span>
+      ${iv.physiological_effect?`<div class="tl-eff"><span class="eff-lbl">Physiology</span>${iv.physiological_effect}</div>`:''}
+    </div>
+  </div>`;
+}
+
+/* ═══════════════════════════════
+   PHASE SWITCHER
+═══════════════════════════════ */
+function switchPhase(ph, btn, protoId){
+  ['p1','p2','p3'].forEach(p=>{
+    const el = document.getElementById(`ph-${p}-${protoId}`);
+    if(el) el.classList.toggle('act', p===ph);
+  });
+  btn.parentElement.querySelectorAll('.ptab').forEach(b=>b.className='ptab');
+  btn.classList.add('ptab','act-'+ph);
+}
+
+/* ═══════════════════════════════
+   SECTION NAV SCROLL
+═══════════════════════════════ */
+function scrollToSection(id, btn){
+  document.querySelectorAll('.snav-btn').forEach(b=>b.classList.remove('act'));
+  btn.classList.add('act');
+  const el = document.getElementById(id);
+  if(el){
+    const offset = document.querySelector('.detail-header').offsetHeight + 8;
+    window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-offset,behavior:'smooth'});
+  }
+}
+
+// Auto-update section nav on scroll
+const _secIds = ['s-root','s-goals','s-phase','s-diet','s-ff','s-yoga','s-rf','s-mon'];
+window.addEventListener('scroll',()=>{
+  if(!document.getElementById('view-detail').classList.contains('active')) return;
+  const offset = (document.querySelector('.detail-header')||{offsetHeight:80}).offsetHeight + 20;
+  let cur = _secIds[0];
+  for(const id of _secIds){
+    const el = document.getElementById(id);
+    if(el&&el.getBoundingClientRect().top<offset+20) cur=id;
+  }
+  const idx = _secIds.indexOf(cur);
+  document.querySelectorAll('.snav-btn').forEach((b,i)=>b.classList.toggle('act',i===idx));
+},{passive:true});
+
+/* ═══════════════════════════════
+   VIEW TRANSITIONS
+═══════════════════════════════ */
+function showHome(){
+  document.getElementById('view-home').classList.add('active');
+  document.getElementById('view-detail').classList.remove('active');
+  window.scrollTo(0,0);
+  updateBnav('home');
+}
+function showDetail(){
+  document.getElementById('view-detail').classList.add('active');
+  document.getElementById('view-home').classList.remove('active');
+  window.scrollTo(0,0);
+  updateBnav('none');
+}
+function showSearch(){
+  document.getElementById('homeSearch').focus();
+  if(!document.getElementById('view-home').classList.contains('active')) showHome();
+  document.getElementById('homeSearch').scrollIntoView({behavior:'smooth'});
+  updateBnav('search');
+}
+function showSaved(){
+  toast('Bookmarks coming soon');
+}
+function showInfo(){
+  toast('BNYS Disease Reversal Protocols v2.0 · 11 Diseases · Daily Compass');
+}
+function updateBnav(active){
+  document.querySelectorAll('.bn-item').forEach((b,i)=>{
+    const labels = ['home','search','saved','about'];
+    b.classList.toggle('act', labels[i]===active);
+  });
+}
+
+/* ═══════════════════════════════
+   TOAST
+═══════════════════════════════ */
+function toast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'),2500);
+}
+
+/* ═══════════════════════════════
+   OFFLINE / SERVICE WORKER
+═══════════════════════════════ */
+function setupOffline(){
+  window.addEventListener('online',()=>toast('Back online ✅'));
+  window.addEventListener('offline',()=>toast('Offline — cached protocols still work'));
+  if('serviceWorker' in navigator){
+    const sw = `
+      const CACHE = 'brp-v1';
+      const SHELL = ['${location.href}'];
+      self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL))));
+      self.addEventListener('fetch',e=>e.respondWith(
+        caches.match(e.request).then(r=>r||fetch(e.request).then(res=>{
+          const clone=res.clone();
+          caches.open(CACHE).then(c=>c.put(e.request,clone));
+          return res;
+        }))
+      ));`;
+    const blob = new Blob([sw],{type:'application/javascript'});
+    navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(()=>{});
+  }
+}
+
+/* ═══════════════════════════════
+   BACK BUTTON
+═══════════════════════════════ */
+window.addEventListener('popstate',()=>{
+  if(document.getElementById('view-detail').classList.contains('active')) showHome();
+});
+document.addEventListener('DOMContentLoaded',()=>{
+  history.pushState({},'',location.href);
+});
+</script>
+</body>
+</html>
